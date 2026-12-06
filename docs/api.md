@@ -126,7 +126,7 @@ serves generated schemas at `/docs` and `/openapi.json`.
 | `POST /api/settings/plex/server` | Choose a server after signing in |
 | `PUT /api/settings/plex/manual` | Use an address and a pasted token |
 | `GET /api/settings/plex/users` | Plex Home users to choose from. Empty while Plex isn't the server in use |
-| `GET /api/settings/jellyfin` | Jellyfin connection |
+| `GET /api/settings/jellyfin` | Jellyfin connection (the key only as a last-four hint) |
 | `PUT /api/settings/jellyfin` | Connect to Jellyfin |
 | `DELETE /api/settings/jellyfin` | Forget the Jellyfin connection |
 | `GET /api/settings/jellyfin/users` | Users to choose from |
@@ -147,8 +147,9 @@ serves generated schemas at `/docs` and `/openapi.json`.
 
 | Route | What it does |
 |---|---|
-| `GET /api/trakt` | Trakt connection |
+| `GET /api/trakt` | Trakt connection (ids and secret only as last-four hints) |
 | `PUT /api/trakt/app` | Save a Trakt app's client id and secret |
+| `DELETE /api/trakt/app` | Remove the Trakt app (client id and secret) and sign out |
 | `POST /api/trakt/connect` | Start device-code sign-in |
 | `POST /api/trakt/poll` | Check on a sign-in |
 | `POST /api/trakt/disconnect` | Forget the Trakt connection |

@@ -77,7 +77,7 @@ async function loadJellyfin() {
   const f = $("#jf-form");
   f.url.value = j.url || "";
   f.key.value = "";
-  f.key.placeholder = j.configured ? "Saved (leave blank to keep)" : "Jellyfin → Dashboard → API Keys";
+  f.key.placeholder = j.configured ? `Saved ${j.key_hint} (leave blank to keep)` : "Jellyfin → Dashboard → API Keys";
   $("#jf-forget").hidden = !j.configured;
   const st = $("#jf-status");
   st.className = `msg ${j.configured ? "ok" : ""}`;
@@ -489,7 +489,8 @@ let traktPoll = null;
 
 async function loadTrakt() {
   const t = await api("/api/trakt");
-  $("#tk-app-state").textContent = t.configured ? `(saved ${t.client_id_hint})` : "(not set)";
+  $("#tk-app-state").textContent = t.configured ? `(saved ${t.client_id_hint}${t.secret_hint ? `, secret ${t.secret_hint}` : ""})` : "(not set)";
+  $("#tk-forget-app").hidden = !t.configured;
   $("#tk-connected").hidden = !t.connected;
   $("#tk-connect").hidden = t.connected || !t.configured;
   $("#tk-user").textContent = t.user || "connected";
@@ -525,6 +526,10 @@ function initTrakt() {
       await loadTrakt();
       toast("Trakt app saved. Now connect your account.");
     } catch (e) { toast(e.message); }
+  });
+  $("#tk-forget-app").addEventListener("click", async () => {
+    if (!await confirmDialog("Remove the Trakt app? This signs out of Trakt and clears the client ID and secret.", "Remove")) return;
+    try { await api("/api/trakt/app", { method: "DELETE" }); $("#tk-device").hidden = true; await loadTrakt(); toast("Trakt app removed."); } catch (e) { toast(e.message); }
   });
   $("#tk-connect").addEventListener("click", startTrakt);
   $("#tk-sync").addEventListener("click", async () => {
