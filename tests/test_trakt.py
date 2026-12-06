@@ -95,3 +95,16 @@ def test_older_app_still_sends_its_secret_and_a_new_app_drops_it():
     assert sent[-1]["client_secret"] == "s3cret"
     t.save_app("another-app", "")
     assert t._m("client_secret") == "" and not t.connected
+
+
+def test_public_status_shows_only_hints_and_forget_app_clears_everything():
+    t = Trakt(db.connect(":memory:"), httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={}))))
+    t.save_app("client-id-1234", "secret-abcd")
+    t._set("access", "token")
+    pub = t.public()
+    assert pub["client_id_hint"] == "…1234" and pub["secret_hint"] == "…abcd"
+    assert "client-id-1234" not in str(pub) and "secret-abcd" not in str(pub)
+    t.forget_app()
+    pub = t.public()
+    assert not pub["configured"] and not pub["connected"] and pub["secret_hint"] == ""
+    assert t._m("client_secret") == "" and t.client_id == ""

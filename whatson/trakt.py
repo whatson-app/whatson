@@ -76,6 +76,7 @@ class Trakt:
     def public(self) -> dict:
         return {"configured": self.configured, "connected": self.connected, "user": self._m("user"),
                 "client_id_hint": f"…{self.client_id[-4:]}" if self.client_id else "",
+                "secret_hint": f"…{self._m('client_secret')[-4:]}" if self._m("client_secret") else "",
                 "synced_at": int(self._m("synced_at", "0") or 0),
                 "pending": bool(self.device)}
 
@@ -87,6 +88,11 @@ class Trakt:
             self._set("client_id", client_id.strip())
         if client_secret.strip():
             self._set("client_secret", client_secret.strip())
+
+    def forget_app(self) -> None:
+        """Remove the Trakt app itself (client ID and secret), which also signs out."""
+        self.disconnect()
+        self.conn.execute("DELETE FROM meta WHERE key IN ('trakt.client_id', 'trakt.client_secret')")
 
     def disconnect(self) -> None:
         for k in ("access", "refresh", "expires", "user", "cache", "synced_at"):

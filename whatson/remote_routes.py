@@ -55,7 +55,9 @@ async def _do(device_id: int, d: dict, coro):
 # --- Jellyfin connection -------------------------------------------------------------------------
 
 def _jf_public() -> dict:
+    key = db.get_meta(state.conn, "jellyfin.key") or ""
     return {"url": db.get_meta(state.conn, "jellyfin.url"), "configured": jellyfin() is not None,
+            "key_hint": f"…{key[-4:]}" if key else "",
             "server_name": db.get_meta(state.conn, "jellyfin.name"),
             "user_id": db.get_meta(state.conn, "jellyfin.user_id")}
 

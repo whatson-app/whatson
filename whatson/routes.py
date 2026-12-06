@@ -520,6 +520,12 @@ async def trakt_app(body: TraktAppIn):
     return state.trakt.public()
 
 
+@router.delete("/trakt/app")
+async def trakt_forget_app():
+    state.trakt.forget_app()
+    return state.trakt.public()
+
+
 @router.post("/trakt/connect")
 async def trakt_connect():
     try:
