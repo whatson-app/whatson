@@ -4,6 +4,8 @@ What changed in each version of WhatsOn, newest first.
 
 ## Unreleased
 
+## 0.2.12 - 2026-12-06
+
 ### Added
 - **Key hints and a way to remove the Trakt app.** Settings now shows the last four characters of a saved Jellyfin key
   and Trakt client secret, so you can tell which one is saved. More → Trakt → Your Trakt app has a **Remove app** button
