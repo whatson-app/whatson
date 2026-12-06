@@ -55,6 +55,21 @@ show page, `data-movie` opens movie details, and `data-get` opens the Add sheet.
 - **Show waiting.** `working()` for a spinner and a line, `aiPlaceholder()` where AI's output will appear. Only claim AI is
   working when `ai.on` is set.
 
+## Brand
+
+- **Name:** WhatsOn. The wordmark is the `.brand` link in the header: "What**s**On" in heavy system type (800), with the
+  middle `s` in `--accent`.
+- **Icon:** `whatson/static/icon-512.png` (also the installed-app icon).
+- **Colour:** one accent, a warm orange (`--accent`, `#e5532d` light, `#ff6a3d` dark), and `--live` red only for what is
+  live now. Everything else is neutral greys from the tokens, so posters and channel logos carry the colour.
+- **Type:** the device's own system font stack, nothing downloaded ([ADR 0004](adr/0004-plain-javascript-no-build-step.md)).
+- **Voice:** plain, short words, and errors that say what to do next ([ADR 0024](adr/0024-interface-conventions.md)).
+
+## Mockups
+
+A new screen, or a big change to one, gets a mockup before it is built. Put it in [docs/design/](design/README.md)
+and link it from the pull request. Existing screens are documented by the screenshots in `docs/screenshots/`.
+
 ## Themes
 
 `:root` holds the light tokens. A `prefers-color-scheme: dark` block redefines them unless `data-theme="light"` is set, and
